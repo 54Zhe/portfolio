@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程作业交付页 · 吴思哲</title>
+<style>
+  :root{
+    --bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#5b6478;--line:#e7ebf2;
+    --accent:#4f6ef7;--soft:#eef2ff;--radius:18px;--shadow:0 10px 30px rgba(35,55,110,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header.top{background:var(--card);border-bottom:1px solid var(--line)}
+  .top-inner{padding:30px 0}
+  h1{font-size:28px;margin-bottom:10px}
+  .id-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+  .chip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:15px;color:var(--sub)}
+  .chip b{color:var(--ink)}
+  section{padding:34px 0}
+  .q-title{font-size:22px;margin-bottom:6px}
+  .q-sub{color:var(--sub);margin-bottom:22px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+  .block h3{font-size:17px;margin-bottom:14px}
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+  figure img{width:100%;display:block}
+  figcaption{padding:10px 14px;font-size:13px;color:var(--sub)}
+  .link-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;border-radius:12px;padding:12px 22px;background:linear-gradient(90deg,#4f6ef7,#7c5cfc);color:#fff}
+  .url{font-size:15px;color:var(--accent);word-break:break-all}
+  .note{font-size:13px;color:var(--sub)}
+  .pending{border:1px dashed var(--line);border-radius:14px;padding:26px;color:var(--sub);text-align:center;background:var(--bg)}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--sub);font-size:14px}
+  @media (max-width:760px){.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <h1>期末实操考核 · 课程作业交付页（A 卷 · 组合②）</h1>
+    <div class="id-grid">
+      <div class="chip">姓名：<b>吴思哲</b></div>
+      <div class="chip">班级：<b>26市营升本1班</b></div>
+      <div class="chip">学号：<b>2026301010129</b></div>
+      <div class="chip">抽题时间：<b>2026-12-29 14:59:44</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 抽题凭条 ===== -->
+  <section>
+    <h2 class="q-title">抽题凭条</h2>
+    <p class="q-sub">以下为本次考核抽题凭证截图。</p>
+    <div class="block">
+      <figure>
+        <img src="assets/slip.jpeg" alt="抽题凭条截图">
+        <figcaption>期末实操考核抽题凭条（A 卷 · 正常考核 · 组合②，4 道基础题）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 1A 我的第一页 ===== -->
+  <section>
+    <h2 class="q-title">1A · 我的第一页（基础题，25 分）</h2>
+    <p class="q-sub">需求：个人求职作品集首页，含姓名 / 求职意向、2 个作品展示位、1 个联系表单或联系方式区块；部署上线获得公开可访问网址。</p>
+
+    <div class="block">
+      <h3>一、过程性截图</h3>
+      <div class="shots">
+        <figure>
+          <img src="assets/chat-requirement.png" alt="需求描述对话截图">
+          <figcaption>过程 1：与 AI 对话描述开发需求</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/chat-iterate.png" alt="迭代修改对话截图">
+          <figcaption>过程 2：根据反馈迭代修改页面</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/deploy-success.png" alt="部署成功截图">
+          <figcaption>过程 3：部署成功，可见公开网址</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/portfolio-full.png" alt="首页完整截图">
+          <figcaption>成品：作品集首页完整截图（含页头、作品位、联系区块）</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>二、最终成品</h3>
+      <div class="link-box">
+        <a class="btn" id="portfolioLink" href="https://4mujp58acahzd.doubao.link/app/app_17mxgyh04uh/" target="_blank" rel="noopener">打开作品集首页</a>
+        <span class="url" id="portfolioUrl">公开网址：https://4mujp58acahzd.doubao.link/app/app_17mxgyh04uh/</span>
+      </div>
+      <p class="note" style="margin-top:12px">成品为可公开访问的单页网站，包含页头导航、两个作品展示位与联系表单；表单提交后有成功提示反馈。</p>
+    </div>
+  </section>
+
+  <!-- ===== 3A 电商产品主图 ===== -->
+  <section>
+    <h2 class="q-title">3A · 电商产品主图（基础题，25 分）</h2>
+    <p class="q-sub">待完成。</p>
+    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+  </section>
+
+  <!-- ===== 6A 产品广告镜头 ===== -->
+  <section>
+    <h2 class="q-title">6A · 产品广告镜头（基础题，25 分）</h2>
+    <p class="q-sub">待完成。</p>
+    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+  </section>
+
+  <!-- ===== 10A 小游戏原型 ===== -->
+  <section>
+    <h2 class="q-title">10A · 小游戏原型（基础题，25 分）</h2>
+    <p class="q-sub">待完成。</p>
+    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+  </section>
+
+</main>
+
+<footer>© 2026 吴思哲 · 26市营升本1班 · 学号 2026301010129 · 课程作业交付页</footer>
+</body>
+</html>
