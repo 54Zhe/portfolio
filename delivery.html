@@ -32,6 +32,14 @@
   .url{font-size:15px;color:var(--accent);word-break:break-all}
   .note{font-size:13px;color:var(--sub)}
   .pending{border:1px dashed var(--line);border-radius:14px;padding:26px;color:var(--sub);text-align:center;background:var(--bg)}
+  .prompt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.8}
+  .prompt h4{margin:12px 0 4px;color:var(--accent2)}
+  .prompt h4:first-child{margin-top:0}
+  .prompt p{color:var(--sub)}
+  .video-wrap{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  video{width:100%;display:block;background:#000}
+  .img-main{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+  .dl{font-size:13px;color:var(--accent);text-decoration:none;margin-left:8px}
   footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--sub);font-size:14px}
   @media (max-width:760px){.shots{grid-template-columns:1fr}}
 </style>
@@ -104,15 +112,84 @@
   <!-- ===== 3A 电商产品主图 ===== -->
   <section>
     <h2 class="q-title">3A · 电商产品主图（基础题，25 分）</h2>
-    <p class="q-sub">待完成。</p>
-    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+    <p class="q-sub">需求：为「便携冷萃咖啡杯」制作电商详情页首图，1:1 正方形、分辨率 ≥1024×1024，产品突出、背景干净、预留文案空间。</p>
+
+    <div class="block">
+      <h3>一、成品：产品主图（1536×1536 PNG）</h3>
+      <figure>
+        <img class="img-main" src="assets/3a_main.png" alt="便携冷萃咖啡杯产品主图">
+        <figcaption>便携冷萃咖啡杯 · 哑光深棕磨砂杯身 + 透明杯盖，冰块与冷凝水珠通透，背景留白便于后期加营销文案
+          <a class="dl" href="assets/3a_main.png" download>下载主图</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <h3>二、完整提示词（四段结构）</h3>
+      <div class="prompt">
+        <h4>① 主体描述</h4>
+        <p>一只便携冷萃咖啡杯，竖直放置在画面中央偏下位置；圆柱形杯身，哑光深棕色磨砂质感，腰部带防滑握位，杯身侧面有小巧便携提环；透明 Tritan 透明杯盖配密封旋盖，杯内盛放大半杯深褐色冷萃咖啡，液面漂浮透明冰块，杯壁附着细密冷凝水珠；杯身不出现任何品牌 Logo 与文字，杯盖、杯身、杯底比例协调，产品结构完整、无畸形、无多余部件。</p>
+        <h4>② 环境场景</h4>
+        <p>纯净高级棚拍背景，浅灰到暖白的无缝渐变背景，底部为浅灰哑光亚克力台面；产品四周留有大面积干净留白，画面上方与左侧预留营销文案排版空间，画面中不出现桌面杂物、咖啡豆、餐具等道具堆砌。</p>
+        <h4>③ 光影质感</h4>
+        <p>柔和主光从左前方 45 度打下，右侧弱轮廓光勾勒杯身边缘；杯身磨砂颗粒与冷凝水珠高光清晰，杯底有柔和落地投影与轻微镜面倒影，光线干净通透，兼具冷萃的清凉感与产品高级质感。</p>
+        <h4>④ 风格参数</h4>
+        <p>商业产品棚拍摄影，写实高清，1:1 正方形构图，2K 分辨率，产品整体清晰锐利，景深自然，色彩克制高级，画面干净无噪点、无水印、无多余文字与畸形元素。</p>
+      </div>
+      <p style="margin-top:14px"><b>选图理由（50 字）：</b>杯子居中突出，磨砂质感、冰块与冷凝水珠直观传达冷萃清凉卖点；背景留白便于后期叠加营销文案，棚拍光影提升质感与点击欲，无多余元素干扰主视觉。</p>
+    </div>
+
+    <div class="block">
+      <h3>三、过程性截图</h3>
+      <div class="shots">
+        <figure>
+          <img src="assets/3a_process.png" alt="即梦生成界面截图">
+          <figcaption>过程：即梦 AI 生成界面，可见四段式提示词与主图生成结果</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- ===== 6A 产品广告镜头 ===== -->
   <section>
     <h2 class="q-title">6A · 产品广告镜头（基础题，25 分）</h2>
-    <p class="q-sub">待完成。</p>
-    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+    <p class="q-sub">需求：为「便携冷萃咖啡杯」生成 10 秒文生产品广告视频，提示词含主体、动作、运镜（推/拉/摇/移）与光影风格，主体清晰、运动自然。</p>
+
+    <div class="block">
+      <h3>一、成品：10 秒广告视频（1280×720 · 10.08 秒 · MP4）</h3>
+      <div class="video-wrap">
+        <video controls preload="metadata" loop playsinline poster="assets/6a_poster.jpg">
+          <source src="assets/6a_ad.mp4" type="video/mp4">
+          您的浏览器不支持视频播放，可直接下载 MP4。
+        </video>
+      </div>
+      <p class="note" style="margin-top:10px">成片规格：1280×720，10.08 秒，24fps，H.264 + AAC；可在线播放，也可 <a class="dl" href="assets/6a_ad.mp4" download>下载视频 MP4</a>。</p>
+    </div>
+
+    <div class="block">
+      <h3>二、完整提示词（主体 / 动作 / 运镜 / 光影风格）</h3>
+      <div class="prompt">
+        <h4>① 主体描述</h4>
+        <p>一只便携冷萃咖啡杯静置在浅灰哑光台面中央，圆柱形哑光深棕色磨砂杯身，侧面带小巧便携提环，透明杯盖配密封旋盖；杯内盛放大半杯深褐色冷萃咖啡，液面漂浮透明冰块，杯壁挂满细密冷凝水珠；杯身无品牌 Logo 与文字，结构完整、比例协调。</p>
+        <h4>② 主体动作</h4>
+        <p>杯中冰块随液面轻微浮动，杯壁冷凝水珠缓缓下滑，杯身与提环保持静止，无人物手部入镜。</p>
+        <h4>③ 运镜设计</h4>
+        <p>开场为杯身中景，镜头缓慢向前推进（推镜头），聚焦磨砂杯身纹理与水珠高光；随后镜头沿杯身水平环绕半圈（横移镜头），展示便携提环与杯盖细节；接着镜头轻微上摇（摇镜头），带到杯口冰块与咖啡液面；最后镜头缓缓后拉（拉镜头），回到产品全貌，杯子静置台面收尾。</p>
+        <h4>④ 光影风格</h4>
+        <p>柔和主光从左前方 45 度打下，右侧弱轮廓光勾勒杯身边缘，背景为浅灰到暖白无缝渐变，光线通透清凉，商业棚拍广告质感；画面稳定连贯，主体清晰锐利，色彩克制高级，无畸形、无多余人物、无文字、无水印。</p>
+      </div>
+      <p style="margin-top:14px"><b>镜头说明（50 字）：</b>推近聚焦杯身磨砂与水珠，环绕展示提环杯盖，上摇带到冰块液面，后拉呈现全貌；运镜连贯突出便携清凉卖点，棚拍光影干净高级，适配详情页首屏。</p>
+    </div>
+
+    <div class="block">
+      <h3>三、过程性截图</h3>
+      <div class="shots">
+        <figure>
+          <img src="assets/6a_process.png" alt="文生视频生成回执记录">
+          <figcaption>过程：即梦插件文生视频生成记录（CLI 回执），含模型、参数、含运镜提示词与成功回执</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- ===== 10A 小游戏原型 ===== -->
