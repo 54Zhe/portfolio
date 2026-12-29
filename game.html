@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长今料理 · 一分钟点击接单（10A 小游戏原型）</title>
+<style>
+  :root{
+    --paper:#faf5ea;--ink:#3a2e22;--sub:#7a6a55;--line:#e6d9c2;
+    --accent:#b5673a;--accent2:#8a4f2a;--gold:#c9a86a;--soft:#f1e6d0;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;background:#efe7d8;color:var(--ink);line-height:1.5}
+  .stage{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);box-shadow:0 0 40px rgba(90,60,30,.15)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .topbar h1{font-size:17px;color:var(--accent2)}
+  .topbar a{font-size:13px;color:var(--sub);text-decoration:none}
+  .hud{display:flex;gap:10px;padding:12px 18px;flex-wrap:wrap}
+  .hud .cell{flex:1;min-width:86px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}
+  .hud .num{font-size:20px;font-weight:700}
+  .hud .lbl{font-size:12px;color:var(--sub)}
+  .orders{display:flex;gap:10px;padding:0 18px 12px}
+  .order{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .order img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+  .order .on{font-size:13px;font-weight:600;margin-top:4px}
+  .order .need{font-size:12px;color:var(--sub)}
+  .order.done{background:#e9f2e2;border-color:#b7d6a3}
+  .arena{position:relative;flex:1;margin:0 18px 18px;border-radius:var(--radius);overflow:hidden;background:linear-gradient(#f6ecda,#efe0c6);border:1px solid var(--line)}
+  canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(250,245,234,.94);padding:24px;text-align:center}
+  .overlay.hidden{display:none}
+  .overlay img.hero{width:130px;height:173px;object-fit:cover;border-radius:18px;border:3px solid var(--gold);box-shadow:0 10px 24px rgba(90,60,30,.25)}
+  .overlay h2{font-size:24px;color:var(--accent2)}
+  .overlay p{color:var(--sub);font-size:14px;max-width:300px}
+  .overlay .big{font-size:40px;font-weight:800;color:var(--accent)}
+  .rating{font-size:30px;font-weight:800;color:var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:320px}
+  .stats .cell{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .stats .num{font-size:18px;font-weight:700}
+  .btn{display:inline-block;border:none;cursor:pointer;font-weight:700;font-size:16px;border-radius:14px;padding:13px 28px;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 8px 18px rgba(138,79,42,.3)}
+  .btn.ghost{background:#fff;color:var(--accent2);border:1px solid var(--gold)}
+  .heart{color:#d9534f}
+  footer{padding:14px 18px;text-align:center;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <h1>长今料理 · 一分钟点击接单</h1>
+    <a href="delivery.html">← 返回交付页</a>
+  </div>
+
+  <div class="hud">
+    <div class="cell"><div class="num" id="hudTime">60</div><div class="lbl">剩余秒数</div></div>
+    <div class="cell"><div class="num" id="hudScore">0</div><div class="lbl">分数</div></div>
+    <div class="cell"><div class="num" id="hudCombo">×0</div><div class="lbl">连击</div></div>
+    <div class="cell"><div class="num heart" id="hudHearts">♥♥♥</div><div class="lbl">心力</div></div>
+  </div>
+
+  <div class="orders" id="orders"></div>
+
+  <div class="arena" id="arena">
+    <canvas id="cv"></canvas>
+
+    <!-- 开始界面 -->
+    <div class="overlay" id="ovStart">
+      <img class="hero" src="assets/g_changjin.jpg" alt="长今立绘">
+      <h2>御膳房催单啦！</h2>
+      <p>60 秒内只点订单签上要的食材，点错一道就挨尚宫的板子。凑齐上菜，分数越高越好！</p>
+      <p>历史最高分：<b id="bestStart">0</b></p>
+      <button class="btn" id="btnStart">开火备膳</button>
+    </div>
+
+    <!-- 结算界面 -->
+    <div class="overlay hidden" id="ovOver">
+      <h2>本局结算</h2>
+      <div class="rating" id="ovRating">S</div>
+      <div class="stats">
+        <div class="cell"><div class="num" id="ovScore">0</div><div class="lbl">分数</div></div>
+        <div class="cell"><div class="num" id="ovCombo">0</div><div class="lbl">最高连击</div></div>
+        <div class="cell"><div class="num" id="ovBest">0</div><div class="lbl">历史最高</div></div>
+      </div>
+      <button class="btn" id="btnRestart">再来一局</button>
+      <button class="btn ghost" id="btnBack" style="margin-top:6px">返回交付页</button>
+    </div>
+  </div>
+
+  <footer>10A 小游戏原型 · 吴思哲 · 26市营升本1班 · 2026301010129</footer>
+</div>
+
+<script>
+/* ============ 数据与素材 ============ */
+const FOODS = [
+  {key:'beef',    name:'牛肉', img:'assets/g_beef.jpg'},
+  {key:'chicken', name:'鸡肉', img:'assets/g_chicken.jpg'},
+  {key:'egg',     name:'鸡蛋', img:'assets/g_egg.jpg'},
+  {key:'veg',     name:'青菜', img:'assets/g_veg.jpg'},
+  {key:'shrimp',  name:'鲜虾', img:'assets/g_shrimp.jpg'},
+];
+const imgMap = {};
+FOODS.forEach(f => { const im = new Image(); im.src = f.img; imgMap[f.key] = im; });
+const nameOf = k => (FOODS.find(f=>f.key===k)||{}).name || k;
+
+/* ============ 状态 ============ */
+const W = 420, H = 520;
+let state='start';
+let time=60, score=0, hearts=3, combo=0, maxCombo=0, level=1;
+let orders=[], foods=[], spawnTimer=0, lastT=0, raf=null;
+let best = +(localStorage.getItem('g_best')||0);
+
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const arena=document.getElementById('arena');
+function fitCanvas(){
+  const dpr=window.devicePixelRatio||1;
+  const r=arena.getBoundingClientRect();
+  cv.width=W*dpr; cv.height=H*dpr;
+  cv.style.height=r.height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', fitCanvas);
+
+/* ============ 音效（WebAudio 实时合成） ============ */
+let actx=null;
+function initAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+function beep(freq,dur=0.08,type='sine',vol=0.15,delay=0){
+  if(!actx) return;
+  const o=actx.createOscillator(), g=actx.createGain();
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol, actx.currentTime+delay);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+delay+dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(actx.currentTime+delay); o.stop(actx.currentTime+delay+dur);
+}
+const sfxHit=()=>{ beep(660,0.07); beep(880,0.08,'sine',0.12,0.05); };
+const sfxWrong=()=>{ beep(150,0.16,'sawtooth',0.12); };
+const sfxServe=()=>{ [523,659,784].forEach((f,i)=>beep(f,0.12,'sine',0.14,i*0.07)); };
+const sfxOver=()=>{ [392,330,262].forEach((f,i)=>beep(f,0.18,'sine',0.14,i*0.12)); };
+
+/* ============ 订单 ============ */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function newOrderRound(){
+  const keys=shuffle(FOODS.map(f=>f.key)).slice(0,3);
+  orders=keys.map(k=>({key:k, name:nameOf(k), need:1+Math.floor(Math.random()*3), got:0}));
+  renderOrders();
+}
+function renderOrders(){
+  const box=document.getElementById('orders');
+  box.innerHTML='';
+  orders.forEach(o=>{
+    const done=o.got>=o.need;
+    const d=document.createElement('div');
+    d.className='order'+(done?' done':'');
+    d.innerHTML=`<img src="${FOODS.find(f=>f.key===o.key).img}" alt="${o.name}">
+      <div class="on">${o.name}</div>
+      <div class="need">${o.got}/${o.need}</div>`;
+    box.appendChild(d);
+  });
+}
+
+/* ============ 生成食材 ============ */
+function spawnFood(){
+  const key=FOODS[Math.floor(Math.random()*FOODS.length)].key;
+  const size=54;
+  foods.push({x:30+Math.random()*(W-60), y:-size, vy:80+level*12+Math.random()*30, key, size, miss:false});
+}
+
+/* ============ 主循环 ============ */
+function startGame(){
+  initAudio();
+  state='play'; time=60; score=0; hearts=3; combo=0; maxCombo=0; level=1; foods=[]; spawnTimer=0;
+  newOrderRound();
+  document.getElementById('ovStart').classList.add('hidden');
+  document.getElementById('ovOver').classList.add('hidden');
+  fitCanvas();
+  lastT=performance.now();
+  if(raf) cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(loop);
+}
+function loop(t){
+  const dt=Math.min(0.05,(t-lastT)/1000); lastT=t;
+  if(state==='play'){
+    time-=dt;
+    if(time<=0){ time=0; return endGame(); }
+    // 生成
+    spawnTimer-=dt;
+    const interval=Math.max(0.55,1.15-level*0.08);
+    if(spawnTimer<=0){ spawnFood(); spawnTimer=interval; }
+    // 下落
+    foods.forEach(f=>{ f.y+=f.vy*dt; });
+    foods=foods.filter(f=>f.y<H+60);
+    render();
+    updateHud();
+  }
+  raf=requestAnimationFrame(loop);
+}
+function render(){
+  ctx.clearRect(0,0,W,H);
+  foods.forEach(f=>{
+    const im=imgMap[f.key];
+    ctx.save();
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);
+    ctx.fillStyle=f.miss?'#f3c2c2':'#f3e7d0'; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle=f.miss?'#d9534f':'#c9a86a'; ctx.stroke();
+    ctx.clip();
+    if(im.complete) ctx.drawImage(im, f.x-f.size/2, f.y-f.size/2, f.size, f.size);
+    ctx.restore();
+  });
+}
+function updateHud(){
+  document.getElementById('hudTime').textContent=Math.ceil(time);
+  document.getElementById('hudScore').textContent=score;
+  document.getElementById('hudCombo').textContent='×'+combo;
+  document.getElementById('hudHearts').textContent='♥'.repeat(hearts)+'♡'.repeat(Math.max(0,3-hearts));
+}
+
+/* ============ 点击判定 ============ */
+cv.addEventListener('pointerdown', e=>{
+  if(state!=='play') return;
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*W;
+  const y=(e.clientY-r.top)/r.height*H;
+  for(let i=foods.length-1;i>=0;i--){
+    const f=foods[i];
+    if(Math.hypot(f.x-x,f.y-y)<=f.size/2+6){
+      handleTap(f);
+      foods.splice(i,1);
+      return;
+    }
+  }
+});
+function handleTap(f){
+  const order=orders.find(o=>o.key===f.key && o.got<o.need);
+  if(order){
+    combo++; maxCombo=Math.max(maxCombo,combo);
+    const gain=10+combo*2;
+    score+=gain; order.got++;
+    sfxHit();
+    if(order.got>=order.need){ serveOrder(order); }
+  }else{
+    hearts--; combo=0; f.miss=true; sfxWrong();
+    if(hearts<=0){ hearts=0; endGame(); }
+  }
+  renderOrders(); updateHud();
+}
+function serveOrder(o){
+  score+=120; hearts=Math.min(3,hearts+1); level++;
+  sfxServe();
+  // 这张签换新订单
+  const keys=shuffle(FOODS.map(f=>f.key));
+  const nk=keys.find(k=>!orders.some(x=>x.key===k))||keys[0];
+  Object.assign(o,{key:nk,name:nameOf(nk),need:1+Math.floor(Math.random()*3),got:0});
+}
+
+/* ============ 结算 ============ */
+function endGame(){
+  state='over';
+  sfxOver();
+  best=Math.max(best,score);
+  localStorage.setItem('g_best',best);
+  const rating= score>=400?'S':score>=300?'A':score>=180?'B':'C';
+  document.getElementById('ovRating').textContent=rating;
+  document.getElementById('ovScore').textContent=score;
+  document.getElementById('ovCombo').textContent=maxCombo;
+  document.getElementById('ovBest').textContent=best;
+  document.getElementById('bestStart').textContent=best;
+  document.getElementById('ovOver').classList.remove('hidden');
+  cancelAnimationFrame(raf);
+}
+
+/* ============ 按钮 ============ */
+document.getElementById('btnStart').onclick=startGame;
+document.getElementById('btnRestart').onclick=startGame;
+document.getElementById('btnBack').onclick=()=>location.href='delivery.html';
+document.getElementById('bestStart').textContent=best;
+fitCanvas();
+render();
+/* 调试钩子（不影响页面展示与正常玩法） */
+window.__g={start:startGame,end:endGame,set:s=>{score=s.score??score;maxCombo=s.combo??maxCombo;hearts=s.hearts??hearts;}};
+</script>
+</body>
+</html>

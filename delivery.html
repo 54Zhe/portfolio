@@ -118,8 +118,57 @@
   <!-- ===== 10A 小游戏原型 ===== -->
   <section>
     <h2 class="q-title">10A · 小游戏原型（基础题，25 分）</h2>
-    <p class="q-sub">待完成。</p>
-    <div class="block"><div class="pending">该题成品与过程截图待补充。</div></div>
+    <p class="q-sub">需求：一分钟上头小游戏原型，可在浏览器打开即玩，具备完整的开始→操作→反馈→重开循环。</p>
+
+    <div class="block">
+      <h3>一、成品说明</h3>
+      <p style="margin-bottom:10px"><b>一句话简介：</b>御膳房催单只剩 60 秒——只点订单要的那几样食材，点错一道就挨尚宫的板子，你能把长今的御膳房撑到第几道菜？</p>
+      <p style="margin-bottom:6px"><b>核心玩法循环：</b></p>
+      <ol style="padding-left:22px;color:var(--sub);font-size:14px;line-height:1.8">
+        <li>开始（开火备膳）→ 看订单（顶部三张食材签，各需 1–3 份）；</li>
+        <li>操作（食材自上而下掉落，只点签上有的食材）；</li>
+        <li>反馈（命中得分并飞入签位、连击越高分越多；点错 −1 心、连击清零）；</li>
+        <li>凑齐上菜（+120 分、回 1 心、难度升一档、换新订单）；</li>
+        <li>60 秒或三心耗尽结算（分数 / 评级 / 最高连击 / 历史最高分），可再来一局。</li>
+      </ol>
+      <div class="link-box" style="margin-top:16px">
+        <a class="btn" href="https://54zhe.github.io/portfolio/game.html" target="_blank" rel="noopener">打开小游戏试玩</a>
+        <span class="url">公开网址：https://54zhe.github.io/portfolio/game.html</span>
+      </div>
+      <p class="note" style="margin-top:12px">成品为单文件 HTML + Canvas 原型，古风水彩风；音效用 WebAudio 实时合成，无需额外素材；历史最高分保存在浏览器本地。手机、电脑浏览器均可直接点按游玩。</p>
+    </div>
+
+    <div class="block">
+      <h3>二、成品截图</h3>
+      <div class="shots">
+        <figure>
+          <img src="assets/g_start.png" alt="游戏开始界面">
+          <figcaption>成品 1：开始界面（长今立绘、历史最高分、开火按钮）</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/g_game.png" alt="对局画面">
+          <figcaption>成品 2：对局画面（订单签 + 下落食材，含干扰食材）</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/g_result.png" alt="结算界面">
+          <figcaption>成品 3：结算界面（分数、评级、最高连击、历史最高分）</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>三、过程性截图</h3>
+      <div class="shots">
+        <figure>
+          <img src="assets/g_chat_requirement.png" alt="需求描述对话截图">
+          <figcaption>过程 1：与 AI 对话描述小游戏开发需求</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/g_chat_iterate.png" alt="迭代修改对话截图">
+          <figcaption>过程 2：根据反馈迭代修改玩法与界面</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
 </main>
